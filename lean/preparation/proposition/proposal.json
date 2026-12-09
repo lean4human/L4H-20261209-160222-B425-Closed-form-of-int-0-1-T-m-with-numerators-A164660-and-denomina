@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T_0=1$, $T_1=x$, $T_{m+1}=2xT_m-T_{m-1}$, $I_m=\\int_0^1T_m(x)\\,dx=\\sum_{j=1}^{m+1}[x^{j-1}]T_m(x)/j\\in\\mathbb{Q}$, and let $a(m)$, $d(m)$ be the numerator and denominator of $I_m$ in lowest terms (positive denominator). Then $I_0=1$, $I_1=1/2$, and for $m\\ge2$: $I_m=-1/(m^2-1)$ if $m$ is even, $I_m=1/(m+1)$ if $m\\equiv1 \\pmod 4$, $I_m=-1/(m-1)$ if $m\\equiv3\\pmod 4$. Consequently $a(0)=1$ and, for $m\\ge1$, $a(m)=1$ exactly when $m\\equiv1\\pmod4$ and $a(m)=-1$ otherwise. Also $d(0)=1$, $d(m)=m^2-1$ for even $m\\ge2$, $d(m)=m+1$ for $m\\equiv1\\pmod4$ (including $m=1$), $d(m)=m-1$ for $m\\equiv3\\pmod4$.",
+      "id": "integral-numerator-denominator",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  -- integral values\n  (chebI 0 = 1 ∧ chebI 1 = 1 / 2 ∧\n    ∀ m : ℕ, 2 ≤ m →\n      (Even m → chebI m = -1 / ((m : ℚ) ^ 2 - 1)) ∧\n      (m % 4 = 1 → chebI m = 1 / ((m : ℚ) + 1)) ∧\n      (m % 4 = 3 → chebI m = -1 / ((m : ℚ) - 1))) ∧\n  -- numerators\n  (seqA 0 = 1 ∧\n    ∀ m : ℕ, 1 ≤ m →\n      (m % 4 = 1 → seqA m = 1) ∧ (m % 4 ≠ 1 → seqA m = -1)) ∧\n  -- denominators\n  (seqD 0 = 1 ∧\n    ∀ m : ℕ,\n      (2 ≤ m → Even m → (seqD m : ℤ) = (m : ℤ) ^ 2 - 1) ∧\n      (m % 4 = 1 → (seqD m : ℤ) = (m : ℤ) + 1) ∧\n      (m % 4 = 3 → (seqD m : ℤ) = (m : ℤ) - 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-d73fc41bcbebec4242c2c0ef9c0ee88953e2f37c",
+  "reading": {
+    "en": {
+      "contribution": "Substituting $x=\\cos\\theta$ and $T_m(\\cos\\theta)=\\cos(m\\theta)$ turns the integral into $\\int_0^{\\pi/2}\\cos(m\\theta)\\sin\\theta\\,d\\theta$. Product-to-sum then gives the stated values by parity and residue of $m$ mod 4. The numerators and denominators are read off from these reduced fractions.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang. The sequences A164660 and A164661 are due to Wolfdieter Lang. The proof uses the trigonometric representation of Chebyshev polynomials (DLMF 18.5.1).",
+      "motivation": "It settles the rational-integral conjecture that precedes Browne's formula in A164660 and determines the denominator sequence A164661. It also supplies the sign $a(n+1)$ needed for the main identity.",
+      "statement": "Let $T_0=1$, $T_1=x$, $T_{m+1}=2xT_m-T_{m-1}$, $I_m=\\int_0^1T_m(x)\\,dx=\\sum_{j=1}^{m+1}[x^{j-1}]T_m(x)/j\\in\\mathbb{Q}$, and let $a(m)$, $d(m)$ be the numerator and denominator of $I_m$ in lowest terms (positive denominator). Then $I_0=1$, $I_1=1/2$, and for $m\\ge2$: $I_m=-1/(m^2-1)$ if $m$ is even, $I_m=1/(m+1)$ if $m\\equiv1 \\pmod 4$, $I_m=-1/(m-1)$ if $m\\equiv3\\pmod 4$. Consequently $a(0)=1$ and, for $m\\ge1$, $a(m)=1$ exactly when $m\\equiv1\\pmod4$ and $a(m)=-1$ otherwise. Also $d(0)=1$, $d(m)=m^2-1$ for even $m\\ge2$, $d(m)=m+1$ for $m\\equiv1\\pmod4$ (including $m=1$), $d(m)=m-1$ for $m\\equiv3\\pmod4$.",
+      "title": "Closed form of $\\int_0^1 T_m$, with numerators A164660 and denominators A164661"
+    },
+    "zh": {
+      "contribution": "代入 $x=\\cos\\theta$ 并利用 $T_m(\\cos\\theta)=\\cos(m\\theta)$，积分化为 $\\int_0^{\\pi/2}\\cos(m\\theta)\\sin\\theta\\,d\\theta$。再用积化和差，按 $m$ 的奇偶性及模 4 的余数得到上述取值。分子与分母即由这些既约分数读出。",
+      "credit": "由 Haobo Ma 和 Wenlin Zhang 证明。数列 A164660 与 A164661 来自 Wolfdieter Lang。证明用到切比雪夫多项式的三角表示（DLMF 18.5.1）。",
+      "motivation": "它解决了 A164660 中先于 Browne 公式的有理积分猜想，并确定了分母数列 A164661，同时给出主恒等式所需的符号 $a(n+1)$。",
+      "statement": "设 $T_0=1$, $T_1=x$, $T_{m+1}=2xT_m-T_{m-1}$，$I_m=\\int_0^1T_m(x)\\,dx=\\sum_{j=1}^{m+1}[x^{j-1}]T_m(x)/j\\in\\mathbb{Q}$，$a(m)$、$d(m)$ 分别为 $I_m$ 既约分数（分母为正）的分子与分母。则 $I_0=1$，$I_1=1/2$，且对 $m\\ge2$：$m$ 为偶数时 $I_m=-1/(m^2-1)$；$m\\equiv1\\pmod4$ 时 $I_m=1/(m+1)$；$m\\equiv3\\pmod4$ 时 $I_m=-1/(m-1)$。因此 $a(0)=1$，且对 $m\\ge1$，$a(m)=1$ 当且仅当 $m\\equiv1\\pmod4$，否则 $a(m)=-1$。另外 $d(0)=1$；偶数 $m\\ge2$ 时 $d(m)=m^2-1$；$m\\equiv1\\pmod4$ 时 $d(m)=m+1$（含 $m=1$）；$m\\equiv3\\pmod4$ 时 $d(m)=m-1$。",
+      "title": "$\\int_0^1 T_m$ 的闭式，及其分子（A164660）与分母（A164661）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-160222-B425-Closed-form-of-int-0-1-T-m-with-numerators-A164660-and-denomina",
+  "review_scope": {
+    "boundary_cases": "m=0: I_0=1, a(0)=1, d(0)=1. m=1: I_1=1/2, a(1)=1, d(1)=2. Even denominator m=0 is explicitly excluded. For m≥2 the branches Even m and odd residues 1,3 exhaust all indices. m=2,3,5 instantiate the branches without zero denominator.",
+    "correspondence": {
+      "conclusion": "The conjunction includes I_0=1 and I_1=1/2; for m≥2 it asserts all three parity/residue branches of I_m. It also includes the full signed numerator rule and all positive denominator branches, including d(0)=1 and m=1 in the residue-1 branch.",
+      "correspondence": "The three conjunctions of wishpool_target_prop match Proposition prop:integral, equations eq:integral and eq:denominator, and its intervening numerator assertion in the fixed source manuscript. Even m is Lean Even m; odd residue conditions are m % 4 = 1 or 3. ℚ casts precede subtraction in the integral values, and denominator equalities use ℤ casts so natural truncated subtraction cannot change the statement.",
+      "definitions": "Section 1 eq. (def) defines T_0=1, T_1=x, T_(m+1)=2xT_m-T_(m-1), and I_m as the rational coefficient sum. chebT is the same recurrence over Polynomial ℚ; chebI sums its degree-j coefficients divided by j over 1..m+1. seqA and seqD use the normalized rational numerator and positive denominator. The finite sum is the exact rational-polynomial integral given in the source, not a numerical approximation.",
+      "hypotheses": "m ranges over all natural numbers. The rational branch theorem requires m≥2; the numerator dichotomy requires m≥1. Only the even denominator branch requires m≥2. There are no additional hypotheses or assumed answers.",
+      "reviewer": "site-review-Q7sRyIYsnXMt6BZi3mebyGy8r8Gh7L9HiM1hg8r6_NM",
+      "scope": "This target is the rational integral, numerator and denominator proposition only. It does not claim the full Browne floor-product theorem, arbitrary-exponent generalization, coefficient corrections, or whole-paper formalization. It remains written-result / proved-in-source, with formal proof still pending.",
+      "source_statement": "Let $T_0=1$, $T_1=x$, $T_{m+1}=2xT_m-T_{m-1}$, $I_m=\\int_0^1T_m(x)\\,dx=\\sum_{j=1}^{m+1}[x^{j-1}]T_m(x)/j\\in\\mathbb{Q}$, and let $a(m)$, $d(m)$ be the numerator and denominator of $I_m$ in lowest terms (positive denominator). Then $I_0=1$, $I_1=1/2$, and for $m\\ge2$: $I_m=-1/(m^2-1)$ if $m$ is even, $I_m=1/(m+1)$ if $m\\equiv1 \\pmod 4$, $I_m=-1/(m-1)$ if $m\\equiv3\\pmod 4$. Consequently $a(0)=1$ and, for $m\\ge1$, $a(m)=1$ exactly when $m\\equiv1\\pmod4$ and $a(m)=-1$ otherwise. Also $d(0)=1$, $d(m)=m^2-1$ for even $m\\ge2$, $d(m)=m+1$ for $m\\equiv1\\pmod4$ (including $m=1$), $d(m)=m-1$ for $m\\equiv3\\pmod4$."
+    },
+    "dependencies": "Uses ordinary polynomial, finite-sum and rational definitions from Mathlib. The written proof uses the Chebyshev trigonometric identity DLMF 18.5.1 and product-to-sum; the source states the equivalence between its integral and coefficient sum. No source theorem is added as an axiom and no proof is claimed by this correspondence review.",
+    "domains": "m : ℕ, chebT m : Polynomial ℚ, chebI m : ℚ, seqA m : ℤ, seqD m : ℕ. Rational canonical numerator/denominator implement reduced fractions with positive denominator.",
+    "nonvacuity": "The recurrence defines an actual polynomial for every natural m, and the finite sum defines a rational for each. m=2 gives -1/3, m=3 gives -1/2 and m=5 gives 1/6. Universal branch implications have inhabited antecedents and no inconsistent assumptions.",
+    "preparer": "site-publication-d73fc41bcbebec4242c2c0ef9c0ee88953e2f37c",
+    "reviewer": "site-review-Q7sRyIYsnXMt6BZi3mebyGy8r8Gh7L9HiM1hg8r6_NM",
+    "source_sha256": "ec7c7567048e62aa393bc30f773178ac7f60dda6ebb92a431f02e46726edd403",
+    "target_digest": "5f65feb4d978ea63aa075cfe5744c1e6bc7d9a4d2a8e0b6a2f488e1d62af9fed"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "quote_1: bytes 3636..4189 sha256 ff0130e2e292bddc1c2d07dcafc9ced53635d1820b76906fcad74a7b8b637f13",
+    "path": "README.md",
+    "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23884882\", \"current_version\": 1, \"doi\": \"10.5281/zenodo.23884883\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 12455, \"sha256\": \"b330f3067e11838d06d009d798130be5e471e606927578ba408ea77e0c20070d\", \"url\": \"/api/v1/collected-papers/b164660-chebfloor/files/source?version=1\"}, \"work\": \"b164660-chebfloor\"}",
+    "revision": "d73fc41bcbebec4242c2c0ef9c0ee88953e2f37c",
+    "sha256": "ec7c7567048e62aa393bc30f773178ac7f60dda6ebb92a431f02e46726edd403"
+  },
+  "source_digest": "ec7c7567048e62aa393bc30f773178ac7f60dda6ebb92a431f02e46726edd403",
+  "sources": {
+    "README.md": {
+      "sha256": "ec7c7567048e62aa393bc30f773178ac7f60dda6ebb92a431f02e46726edd403"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Chebyshev polynomials as defined in the source (Section 1):\n-- T_0 = 1, T_1 = x, T_{m+1} = 2 x T_m - T_{m-1}.\nnoncomputable def chebT : ℕ → Polynomial ℚ\n  | 0 => 1\n  | 1 => Polynomial.X\n  | (m + 2) => 2 * Polynomial.X * chebT (m + 1) - chebT m\n\n-- I_m = ∫_0^1 T_m(x) dx = ∑_{j=1}^{m+1} [x^{j-1}] T_m(x) / j  (source eq. (def)).\nnoncomputable def chebI (m : ℕ) : ℚ :=\n  ∑ j ∈ Finset.Icc 1 (m + 1), (chebT m).coeff (j - 1) / (j : ℚ)\n\n-- a(m) = num(I_m) (A164660), d(m) = den(I_m) (A164661); reduced, positive denominator.\nnoncomputable def seqA (m : ℕ) : ℤ := (chebI m).num\nnoncomputable def seqD (m : ℕ) : ℕ := (chebI m).den\n\ndef wishpool_target_prop : Prop :=\n  -- integral values\n  (chebI 0 = 1 ∧ chebI 1 = 1 / 2 ∧\n    ∀ m : ℕ, 2 ≤ m →\n      (Even m → chebI m = -1 / ((m : ℚ) ^ 2 - 1)) ∧\n      (m % 4 = 1 → chebI m = 1 / ((m : ℚ) + 1)) ∧\n      (m % 4 = 3 → chebI m = -1 / ((m : ℚ) - 1))) ∧\n  -- numerators\n  (seqA 0 = 1 ∧\n    ∀ m : ℕ, 1 ≤ m →\n      (m % 4 = 1 → seqA m = 1) ∧ (m % 4 ≠ 1 → seqA m = -1)) ∧\n  -- denominators\n  (seqD 0 = 1 ∧\n    ∀ m : ℕ,\n      (2 ≤ m → Even m → (seqD m : ℤ) = (m : ℤ) ^ 2 - 1) ∧\n      (m % 4 = 1 → (seqD m : ℤ) = (m : ℤ) + 1) ∧\n      (m % 4 = 3 → (seqD m : ℤ) = (m : ℤ) - 1))\n",
+    "state": "preparing",
+    "target_digest": "5f65feb4d978ea63aa075cfe5744c1e6bc7d9a4d2a8e0b6a2f488e1d62af9fed"
+  },
+  "target_id": "proposition"
+}

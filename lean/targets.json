@@ -24,6 +24,30 @@
           "value": "它解决了 A164660 中先于 Browne 公式的有理积分猜想，并确定了分母数列 A164661，同时给出主恒等式所需的符号 $a(n+1)$。\n\n代入 $x=\\cos\\theta$ 并利用 $T_m(\\cos\\theta)=\\cos(m\\theta)$，积分化为 $\\int_0^{\\pi/2}\\cos(m\\theta)\\sin\\theta\\,d\\theta$。再用积化和差，按 $m$ 的奇偶性及模 4 的余数得到上述取值。分子与分母即由这些既约分数读出。"
         }
       },
+      "review": {
+        "boundary_cases": "m=0: I_0=1, a(0)=1, d(0)=1. m=1: I_1=1/2, a(1)=1, d(1)=2. Even denominator m=0 is explicitly excluded. For m≥2 the branches Even m and odd residues 1,3 exhaust all indices. m=2,3,5 instantiate the branches without zero denominator.",
+        "correspondence": {
+          "conclusion": "The conjunction includes I_0=1 and I_1=1/2; for m≥2 it asserts all three parity/residue branches of I_m. It also includes the full signed numerator rule and all positive denominator branches, including d(0)=1 and m=1 in the residue-1 branch.",
+          "correspondence": "The three conjunctions of wishpool_target_prop match Proposition prop:integral, equations eq:integral and eq:denominator, and its intervening numerator assertion in the fixed source manuscript. Even m is Lean Even m; odd residue conditions are m % 4 = 1 or 3. ℚ casts precede subtraction in the integral values, and denominator equalities use ℤ casts so natural truncated subtraction cannot change the statement.",
+          "definitions": "Section 1 eq. (def) defines T_0=1, T_1=x, T_(m+1)=2xT_m-T_(m-1), and I_m as the rational coefficient sum. chebT is the same recurrence over Polynomial ℚ; chebI sums its degree-j coefficients divided by j over 1..m+1. seqA and seqD use the normalized rational numerator and positive denominator. The finite sum is the exact rational-polynomial integral given in the source, not a numerical approximation.",
+          "hypotheses": "m ranges over all natural numbers. The rational branch theorem requires m≥2; the numerator dichotomy requires m≥1. Only the even denominator branch requires m≥2. There are no additional hypotheses or assumed answers.",
+          "reviewer": "site-review-Q7sRyIYsnXMt6BZi3mebyGy8r8Gh7L9HiM1hg8r6_NM",
+          "scope": "This target is the rational integral, numerator and denominator proposition only. It does not claim the full Browne floor-product theorem, arbitrary-exponent generalization, coefficient corrections, or whole-paper formalization. It remains written-result / proved-in-source, with formal proof still pending.",
+          "source_statement": "Let $T_0=1$, $T_1=x$, $T_{m+1}=2xT_m-T_{m-1}$, $I_m=\\int_0^1T_m(x)\\,dx=\\sum_{j=1}^{m+1}[x^{j-1}]T_m(x)/j\\in\\mathbb{Q}$, and let $a(m)$, $d(m)$ be the numerator and denominator of $I_m$ in lowest terms (positive denominator). Then $I_0=1$, $I_1=1/2$, and for $m\\ge2$: $I_m=-1/(m^2-1)$ if $m$ is even, $I_m=1/(m+1)$ if $m\\equiv1 \\pmod 4$, $I_m=-1/(m-1)$ if $m\\equiv3\\pmod 4$. Consequently $a(0)=1$ and, for $m\\ge1$, $a(m)=1$ exactly when $m\\equiv1\\pmod4$ and $a(m)=-1$ otherwise. Also $d(0)=1$, $d(m)=m^2-1$ for even $m\\ge2$, $d(m)=m+1$ for $m\\equiv1\\pmod4$ (including $m=1$), $d(m)=m-1$ for $m\\equiv3\\pmod4$."
+        },
+        "dependencies": "Uses ordinary polynomial, finite-sum and rational definitions from Mathlib. The written proof uses the Chebyshev trigonometric identity DLMF 18.5.1 and product-to-sum; the source states the equivalence between its integral and coefficient sum. No source theorem is added as an axiom and no proof is claimed by this correspondence review.",
+        "domains": "m : ℕ, chebT m : Polynomial ℚ, chebI m : ℚ, seqA m : ℤ, seqD m : ℕ. Rational canonical numerator/denominator implement reduced fractions with positive denominator.",
+        "evidence": {
+          "audit_sha256": "28ddff63406370a03e4e333dc022260467ed5f4bd41d119f59acebd86d4e8281",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1e49933b1ca91a65d98aa75107f697aac88ad9302c2c09f1179c7a979e974579"
+        },
+        "nonvacuity": "The recurrence defines an actual polynomial for every natural m, and the finite sum defines a rational for each. m=2 gives -1/3, m=3 gives -1/2 and m=5 gives 1/6. Universal branch implications have inhabited antecedents and no inconsistent assumptions.",
+        "preparer": "site-publication-d73fc41bcbebec4242c2c0ef9c0ee88953e2f37c",
+        "reviewer": "site-review-Q7sRyIYsnXMt6BZi3mebyGy8r8Gh7L9HiM1hg8r6_NM",
+        "source_sha256": "ec7c7567048e62aa393bc30f773178ac7f60dda6ebb92a431f02e46726edd403",
+        "target_digest": "5f65feb4d978ea63aa075cfe5744c1e6bc7d9a4d2a8e0b6a2f488e1d62af9fed"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "d73fc41bcbebec4242c2c0ef9c0ee88953e2f37c",
         "sha256": "ec7c7567048e62aa393bc30f773178ac7f60dda6ebb92a431f02e46726edd403"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5f65feb4d978ea63aa075cfe5744c1e6bc7d9a4d2a8e0b6a2f488e1d62af9fed"
     }
   }

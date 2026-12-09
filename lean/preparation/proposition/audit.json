@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "m=0: I_0=1, a(0)=1, d(0)=1. m=1: I_1=1/2, a(1)=1, d(1)=2. Even denominator m=0 is explicitly excluded. For m≥2 the branches Even m and odd residues 1,3 exhaust all indices. m=2,3,5 instantiate the branches without zero denominator.",
+      "clause": "integral-numerator-denominator",
+      "conclusion": "The conjunction includes I_0=1 and I_1=1/2; for m≥2 it asserts all three parity/residue branches of I_m. It also includes the full signed numerator rule and all positive denominator branches, including d(0)=1 and m=1 in the residue-1 branch.",
+      "definitions": "Section 1 eq. (def) defines T_0=1, T_1=x, T_(m+1)=2xT_m-T_(m-1), and I_m as the rational coefficient sum. chebT is the same recurrence over Polynomial ℚ; chebI sums its degree-j coefficients divided by j over 1..m+1. seqA and seqD use the normalized rational numerator and positive denominator. The finite sum is the exact rational-polynomial integral given in the source, not a numerical approximation.",
+      "dependencies": "Uses ordinary polynomial, finite-sum and rational definitions from Mathlib. The written proof uses the Chebyshev trigonometric identity DLMF 18.5.1 and product-to-sum; the source states the equivalence between its integral and coefficient sum. No source theorem is added as an axiom and no proof is claimed by this correspondence review.",
+      "hypotheses": "m ranges over all natural numbers. The rational branch theorem requires m≥2; the numerator dichotomy requires m≥1. Only the even denominator branch requires m≥2. There are no additional hypotheses or assumed answers.",
+      "nonvacuity": "The recurrence defines an actual polynomial for every natural m, and the finite sum defines a rational for each. m=2 gives -1/3, m=3 gives -1/2 and m=5 gives 1/6. Universal branch implications have inhabited antecedents and no inconsistent assumptions.",
+      "quantifiers": "m ranges over all natural numbers. The rational branch theorem requires m≥2; the numerator dichotomy requires m≥1. Only the even denominator branch requires m≥2. There are no additional hypotheses or assumed answers.",
+      "scope_and_credit": "Reviewed against the frozen portal README and Target.lean plus the original note.tex at 7fbd342d35d6cb2aa94871cc138bcc9a54130497. The written proof is credited to Haobo Ma and Wenlin Zhang; the sequences to Wolfdieter Lang, and the trigonometric identity to DLMF. Lexa records this new source-to-target review; it is not a submitted formal proof and does not claim authorship of the mathematics.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1e49933b1ca91a65d98aa75107f697aac88ad9302c2c09f1179c7a979e974579",
+  "repository": "lean4human/L4H-20261209-160222-B425-Closed-form-of-int-0-1-T-m-with-numerators-A164660-and-denomina",
+  "reviewer_operation": "site-review-Q7sRyIYsnXMt6BZi3mebyGy8r8Gh7L9HiM1hg8r6_NM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source paragraph under Original statement is copied exactly as this clause excerpt. Original Proposition prop:integral in note.tex at the fixed source SHA states every integral branch, numerator assertion and denominator formula. The registered proposition includes each of these conclusions and their exact bounds; source Sections 1 and 2 supply the polynomial and coefficient-sum definitions. The entire fixed Target.lean was checked, including all definitions and casts. Both language readings state the same bounds and signs. The larger floor-product theorem and later consequences are outside this target and are not asserted by this review.",
+  "source_digest": "ec7c7567048e62aa393bc30f773178ac7f60dda6ebb92a431f02e46726edd403",
+  "target_id": "proposition"
+}
