@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-160222-B425-Closed-form-of-int-0-1-T-m-with-numerators-A164660-and-denomina",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $T_0=1$, $T_1=x$, $T_{m+1}=2xT_m-T_{m-1}$, $I_m=\\int_0^1T_m(x)\\,dx=\\sum_{j=1}^{m+1}[x^{j-1}]T_m(x)/j\\in\\mathbb{Q}$, and let $a(m)$, $d(m)$ be the numerator and denominator of $I_m$ in lowest terms (positive denominator). Then $I_0=1$, $I_1=1/2$, and for $m\\ge2$: $I_m=-1/(m^2-1)$ if $m$ is even, $I_m=1/(m+1)$ if $m\\equiv1 \\pmod 4$, $I_m=-1/(m-1)$ if $m\\equiv3\\pmod 4$. Consequently $a(0)=1$ and, for $m\\ge1$, $a(m)=1$ exactly when $m\\equiv1\\pmod4$ and $a(m)=-1$ otherwise. Also $d(0)=1$, $d(m)=m^2-1$ for even $m\\ge2$, $d(m)=m+1$ for $m\\equiv1\\pmod4$ (including $m=1$), $d(m)=m-1$ for $m\\equiv3\\pmod4$.",
+          "title": "Closed form of $\\int_0^1 T_m$, with numerators A164660 and denominators A164661",
+          "value": "It settles the rational-integral conjecture that precedes Browne's formula in A164660 and determines the denominator sequence A164661. It also supplies the sign $a(n+1)$ needed for the main identity.\n\nSubstituting $x=\\cos\\theta$ and $T_m(\\cos\\theta)=\\cos(m\\theta)$ turns the integral into $\\int_0^{\\pi/2}\\cos(m\\theta)\\sin\\theta\\,d\\theta$. Product-to-sum then gives the stated values by parity and residue of $m$ mod 4. The numerators and denominators are read off from these reduced fractions."
+        },
+        "zh": {
+          "statement": "设 $T_0=1$, $T_1=x$, $T_{m+1}=2xT_m-T_{m-1}$，$I_m=\\int_0^1T_m(x)\\,dx=\\sum_{j=1}^{m+1}[x^{j-1}]T_m(x)/j\\in\\mathbb{Q}$，$a(m)$、$d(m)$ 分别为 $I_m$ 既约分数（分母为正）的分子与分母。则 $I_0=1$，$I_1=1/2$，且对 $m\\ge2$：$m$ 为偶数时 $I_m=-1/(m^2-1)$；$m\\equiv1\\pmod4$ 时 $I_m=1/(m+1)$；$m\\equiv3\\pmod4$ 时 $I_m=-1/(m-1)$。因此 $a(0)=1$，且对 $m\\ge1$，$a(m)=1$ 当且仅当 $m\\equiv1\\pmod4$，否则 $a(m)=-1$。另外 $d(0)=1$；偶数 $m\\ge2$ 时 $d(m)=m^2-1$；$m\\equiv1\\pmod4$ 时 $d(m)=m+1$（含 $m=1$）；$m\\equiv3\\pmod4$ 时 $d(m)=m-1$。",
+          "title": "$\\int_0^1 T_m$ 的闭式，及其分子（A164660）与分母（A164661）",
+          "value": "它解决了 A164660 中先于 Browne 公式的有理积分猜想，并确定了分母数列 A164661，同时给出主恒等式所需的符号 $a(n+1)$。\n\n代入 $x=\\cos\\theta$ 并利用 $T_m(\\cos\\theta)=\\cos(m\\theta)$，积分化为 $\\int_0^{\\pi/2}\\cos(m\\theta)\\sin\\theta\\,d\\theta$。再用积化和差，按 $m$ 的奇偶性及模 4 的余数得到上述取值。分子与分母即由这些既约分数读出。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "quote_1: bytes 3636..4189 sha256 ff0130e2e292bddc1c2d07dcafc9ced53635d1820b76906fcad74a7b8b637f13",
+        "path": "README.md",
+        "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23884882\", \"current_version\": 1, \"doi\": \"10.5281/zenodo.23884883\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 12455, \"sha256\": \"b330f3067e11838d06d009d798130be5e471e606927578ba408ea77e0c20070d\", \"url\": \"/api/v1/collected-papers/b164660-chebfloor/files/source?version=1\"}, \"work\": \"b164660-chebfloor\"}",
+        "revision": "d73fc41bcbebec4242c2c0ef9c0ee88953e2f37c",
+        "sha256": "ec7c7567048e62aa393bc30f773178ac7f60dda6ebb92a431f02e46726edd403"
+      },
+      "state": "preparing",
+      "target_digest": "5f65feb4d978ea63aa075cfe5744c1e6bc7d9a4d2a8e0b6a2f488e1d62af9fed"
+    }
+  }
 }
